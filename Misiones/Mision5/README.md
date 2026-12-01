@@ -4,7 +4,7 @@ Landing page responsive de producto inspirada en Red Bull con enfoque veraniego,
 
 ## Requisitos cubiertos
 
-- **Configuración CSS-first de Tailwind CSS v4**: uso de `@import "tailwindcss";`, `@theme` y `@utility scrollbar-hidden` en `src/index.css` junto al plugin `@tailwindcss/vite` en `vite.config.js`, sin `tailwind.config.js`.
+- **Configuración CSS-first de Tailwind CSS v4**: uso de `@import "tailwindcss";` y `@theme` en `src/index.css` junto al plugin `@tailwindcss/vite` en `vite.config.js`, sin `tailwind.config.js`.
 - **Diseño mobile-first**: maquetación pensada desde 360px hacia tablet (768px) y escritorio (1280px y 1920px con `--breakpoint-3xl`).
 - **Flexbox y Grid**: uso de Flexbox en la barra de navegación fija adaptativa, filas nutricionales, cinta tipográfica horizontal y visor panorámico de historias; uso de CSS Grid en la superposición por capas sin hacks de posicionamiento (`col-start-1 row-start-1` en `Hero.jsx` y `Ediciones.jsx`), la galería de cinco modelos (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-5`), el expositor de producto (`md:grid-cols-12`), fórmula (`lg:grid-cols-12` y `sm:grid-cols-2`) y pie de página.
 - **Modo oscuro**: activación manual mediante clase `.dark` en `<html>` con `@custom-variant dark (&:where(.dark, .dark *));`, persistencia en `localStorage` y contraste verificado para WCAG AA en ambos temas.
@@ -17,7 +17,7 @@ Landing page responsive de producto inspirada en Red Bull con enfoque veraniego,
 
 Los tokens definidos en `src/index.css` generan utilidades nativas de Tailwind y variables CSS en `:root`:
 
-- **Colores de marca**: `--color-rb-rojo`, `--color-rb-rojo-oscuro`, `--color-rb-rojo-claro`, `--color-rb-azul`, `--color-rb-cielo`, `--color-rb-cielo-claro`, `--color-rb-oro`, `--color-rb-plata`, `--color-rb-grafito`.
+- **Colores de marca**: `--color-rb-rojo`, `--color-rb-rojo-oscuro`, `--color-rb-rojo-claro`, `--color-rb-azul`, `--color-rb-azul-claro`, `--color-rb-cielo`, `--color-rb-cielo-claro`, `--color-rb-oro`, `--color-rb-plata`, `--color-rb-plata-texto`, `--color-rb-plata-claro`, `--color-rb-grafito`.
 - **Superficies y texto (claro / oscuro)**: `--color-superficie`, `--color-superficie-alt`, `--color-borde-claro`, `--color-tinta`, `--color-tinta-suave`, `--color-noche`, `--color-noche-panel`, `--color-noche-borde`, `--color-hielo`, `--color-hielo-suave`.
 - **Tipografías**: `--font-display` (`Barlow Condensed`) y `--font-sans` (`Plus Jakarta Sans`).
 - **Espaciado, radio y breakpoint**: `--spacing-seccion`, `--radius-tarjeta`, `--breakpoint-3xl`.

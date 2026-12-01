@@ -46,13 +46,6 @@
   --animate-entrar-lata: entrar-lata 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@utility scrollbar-hidden {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
 @keyframes entrar-lata {
   from {
     opacity: 0;

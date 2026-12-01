@@ -55,7 +55,7 @@ export default function Hero() {
       ref={heroRef}
       className="relative min-h-[210svh] overflow-x-clip sm:min-h-[230svh]"
     >
-      <div className="sticky top-0 relative flex min-h-svh flex-col justify-between overflow-hidden pt-24 sm:pt-28">
+      <div className="sticky top-0 flex min-h-svh flex-col justify-between overflow-hidden pt-24 sm:pt-28">
         <img
           src={playaVerano}
           alt=""
