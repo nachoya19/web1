@@ -1,10 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mision5</title>
+    <meta
+      name="description"
+      content="Landing page inspirada en Red Bull desarrollada con React, Vite y Tailwind CSS v4."
+    />
+    <title>Red Bull | Vitaliza cuerpo y mente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var guardado = localStorage.getItem('tema')
+          var prefiereOscuro = window.matchMedia(
+            '(prefers-color-scheme: dark)',
+          ).matches
+          if (guardado === 'dark' || (!guardado && prefiereOscuro)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch {
+          // Ignorar errores de acceso a almacenamiento
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
