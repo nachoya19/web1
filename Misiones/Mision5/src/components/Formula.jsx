@@ -14,16 +14,13 @@ export default function Formula() {
             alt="Vista superior de la anilla azul con el toro troquelado de Red Bull"
             className="size-60 rounded-full object-contain drop-shadow-2xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:rotate-6 sm:size-72 lg:size-80"
           />
-          <p className="mt-4 text-center text-sm text-tinta-suave dark:text-hielo-suave">
-            Anilla troquelada sobre tapa metálica refrigerada
-          </p>
         </div>
 
         <div className="lg:col-span-7">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-tinta md:text-4xl dark:text-hielo">
+          <h2 className="font-display text-4xl font-extrabold tracking-tight text-tinta md:text-5xl dark:text-hielo">
             Qué hay dentro de cada lata
           </h2>
-          <p className="mt-3 max-w-prose text-base text-tinta-suave dark:text-hielo-suave">
+          <p className="mt-3 max-w-prose text-lg text-tinta-suave dark:text-hielo-suave">
             Una combinación precisa de ingredientes funcionales pensada para
             ofrecer claridad y consistencia en cada toma.
           </p>
@@ -35,14 +32,14 @@ export default function Formula() {
                 className="border-t border-borde-claro pt-4 dark:border-noche-borde"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-base font-bold text-tinta dark:text-hielo">
+                  <h3 className="text-lg font-bold text-tinta dark:text-hielo">
                     {item.titulo}
                   </h3>
-                  <span className="shrink-0 text-sm font-semibold tabular-nums text-rb-rojo dark:text-rb-rojo-claro">
+                  <span className="shrink-0 text-base font-semibold tabular-nums text-rb-rojo dark:text-rb-rojo-claro">
                     {item.dato}
                   </span>
                 </div>
-                <p className="mt-2 text-base text-tinta-suave dark:text-hielo-suave">
+                <p className="mt-2 text-lg text-tinta-suave dark:text-hielo-suave">
                   {item.descripcion}
                 </p>
               </div>

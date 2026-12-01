@@ -8,9 +8,14 @@
   --color-rb-rojo-oscuro: #a80732;
   --color-rb-rojo-claro: #ff5c85;
   --color-rb-azul: #0b2259;
+  --color-rb-azul-claro: #5b9bff;
   --color-rb-cielo: #006da8;
   --color-rb-cielo-claro: #4cc9f0;
   --color-rb-oro: #f5b800;
+  --color-rb-plata: #94a3b8;
+  --color-rb-plata-texto: #475569;
+  --color-rb-plata-claro: #cbd5e1;
+  --color-rb-grafito: #1f2937;
 
   --color-superficie: #f4f6fa;
   --color-superficie-alt: #ffffff;
@@ -37,12 +42,34 @@
   --animate-entrada: entrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-subir-lata-izq: subir-lata-izq 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   --animate-subir-lata-der: subir-lata-der 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  --animate-progreso-historia: progreso-historia 5s linear forwards;
+  --animate-entrar-lata: entrar-lata 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @utility scrollbar-hidden {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes entrar-lata {
+  from {
+    opacity: 0;
+    transform: translateX(1.75rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes progreso-historia {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

@@ -28,7 +28,7 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          className={`inline-flex items-center rounded-md px-1 py-0.5 font-display text-2xl font-extrabold uppercase tracking-tight transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
+          className={`inline-flex items-center rounded-md px-1 py-0.5 font-display text-3xl font-extrabold uppercase tracking-tight transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
             barraSolida
               ? 'text-tinta hover:text-rb-rojo focus-visible:ring-rb-rojo dark:text-hielo dark:hover:text-rb-oro dark:focus-visible:ring-rb-oro'
               : 'text-white drop-shadow-xs hover:text-rb-oro focus-visible:ring-rb-oro'
@@ -45,7 +45,7 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
             <a
               key={enlace.href}
               href={enlace.href}
-              className={`rounded-md px-2 py-1 text-base font-semibold transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
+              className={`rounded-md px-2 py-1 text-lg font-semibold transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
                 barraSolida
                   ? 'text-tinta-suave hover:text-rb-rojo focus-visible:ring-rb-rojo dark:text-hielo-suave dark:hover:text-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro'
                   : 'text-white drop-shadow-xs hover:text-rb-oro focus-visible:ring-rb-oro'
@@ -169,7 +169,7 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
                 <a
                   href={enlace.href}
                   onClick={() => setMenuAbierto(false)}
-                  className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-tinta transition-colors duration-200 hover:bg-superficie-alt hover:text-rb-rojo outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:text-hielo dark:hover:bg-noche-panel dark:hover:text-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro"
+                  className="flex min-h-11 items-center rounded-lg px-3 text-lg font-medium text-tinta transition-colors duration-200 hover:bg-superficie-alt hover:text-rb-rojo outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:text-hielo dark:hover:bg-noche-panel dark:hover:text-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro"
                 >
                   {enlace.etiqueta}
                 </a>

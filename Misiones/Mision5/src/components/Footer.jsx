@@ -17,17 +17,17 @@ export default function Footer() {
                 className="h-10 w-auto dark:brightness-110"
               />
             </a>
-            <p className="text-sm text-tinta-suave dark:text-hielo-suave">
+            <p className="text-base text-tinta-suave dark:text-hielo-suave">
               Maquetación web responsive con sistema de diseño CSS-first en
               Tailwind CSS v4.
             </p>
           </div>
 
           <div>
-            <h3 className="text-base font-bold text-tinta dark:text-hielo">
+            <h3 className="text-lg font-bold text-tinta dark:text-hielo">
               Secciones
             </h3>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 space-y-2 text-base">
               {ENLACES_NAV.map((enlace) => (
                 <li key={enlace.href}>
                   <a
@@ -42,10 +42,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-base font-bold text-tinta dark:text-hielo">
+            <h3 className="text-lg font-bold text-tinta dark:text-hielo">
               Ediciones
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-tinta-suave dark:text-hielo-suave">
+            <ul className="mt-3 space-y-2 text-base text-tinta-suave dark:text-hielo-suave">
               {EDICIONES.map((edicion) => (
                 <li key={edicion.id}>{edicion.nombre}</li>
               ))}
@@ -53,17 +53,17 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-base font-bold text-tinta dark:text-hielo">
+            <h3 className="text-lg font-bold text-tinta dark:text-hielo">
               Práctica M5
             </h3>
-            <p className="mt-3 text-sm text-tinta-suave dark:text-hielo-suave">
+            <p className="mt-3 text-base text-tinta-suave dark:text-hielo-suave">
               Desarrollo Web I en Entorno Cliente. Proyecto académico sin fines
               comerciales.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-borde-claro py-6 text-sm text-tinta-suave sm:flex-row dark:border-noche-borde dark:text-hielo-suave">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-borde-claro py-6 text-base text-tinta-suave sm:flex-row dark:border-noche-borde dark:text-hielo-suave">
           <p>M5 Pixel Perfect · Inspiración Red Bull</p>
           <p>React 19 · Vite · Tailwind CSS v4</p>
         </div>
