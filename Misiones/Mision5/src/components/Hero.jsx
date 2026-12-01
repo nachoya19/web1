@@ -1,83 +1,52 @@
-import { useState } from 'react'
-import { EDICIONES } from '../data/contenido'
+import lataOriginal from '../assets/Lata.png'
+import lataSinAzucar from '../assets/LataSinAzucar.png'
+import playaVerano from '../assets/playa-verano.png'
 import Boton from './Boton'
 
 export default function Hero() {
-  const [indiceActivo, setIndiceActivo] = useState(0)
-  const edicionActiva = EDICIONES[indiceActivo]
-  const esOriginal = edicionActiva.id === 'original'
-
   return (
     <section
       id="inicio"
-      className="relative overflow-x-clip bg-linear-to-b from-superficie via-superficie-alt to-superficie pt-10 pb-16 sm:pt-14 sm:pb-20 dark:from-noche dark:via-noche-panel dark:to-noche"
+      className="relative flex min-h-[92svh] flex-col justify-between overflow-hidden pt-24 sm:pt-28"
     >
-      {/* Plano geométrico diagonal inspirado en el diseño de la lata */}
-      <div
+      <img
+        src={playaVerano}
+        alt=""
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 right-0 w-full sm:w-3/5 -skew-x-12 translate-x-1/4 transition-colors duration-300 ${
-          esOriginal
-            ? 'bg-rb-azul/6 dark:bg-rb-azul/35'
-            : 'bg-rb-cielo/10 dark:bg-rb-cielo/20'
-        }`}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-[filter] duration-300 dark:brightness-55 dark:contrast-110"
       />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 text-center sm:px-6 lg:px-8">
-        <h1 className="motion-safe:animate-entrada font-display text-5xl font-extrabold uppercase tracking-tight leading-[0.94] text-tinta sm:text-7xl lg:text-8xl 3xl:text-9xl dark:text-hielo">
-          Vitaliza cuerpo y mente
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-linear-to-b from-rb-azul/70 via-rb-azul/25 to-rb-azul/55 dark:from-noche/85 dark:via-noche/55 dark:to-noche/90"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-4 text-center sm:px-6 lg:px-8">
+        <h1 className="motion-safe:animate-entrada font-display text-6xl font-extrabold uppercase tracking-[-0.03em] leading-[0.88] text-white drop-shadow-md sm:text-8xl lg:text-[9rem] 3xl:text-[10.5rem]">
+          Te da alas
         </h1>
 
-        <p className="motion-safe:animate-entrada mt-5 max-w-xl text-base text-tinta-suave dark:text-hielo-suave">
-          Bebida funcional ligeramente carbonatada con cafeína, taurina y
-          vitaminas del grupo B, en edición Original y Sugarfree.
+        <p className="motion-safe:animate-entrada mt-4 max-w-lg text-base font-medium text-white drop-shadow-xs">
+          Original de 250 ml y Sugarfree de 355 ml. Frías, ligeras y listas para
+          el verano.
         </p>
 
-        <div className="motion-safe:animate-entrada mt-7 flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
-          <Boton href="#ediciones">Explorar ediciones</Boton>
-
-          <div
-            role="tablist"
-            aria-label="Seleccionar edición destacada"
-            className="inline-flex rounded-full border border-borde-claro bg-superficie-alt p-1 dark:border-noche-borde dark:bg-noche"
-          >
-            {EDICIONES.map((edicion, indice) => {
-              const seleccionada = indice === indiceActivo
-              return (
-                <button
-                  key={edicion.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={seleccionada}
-                  onClick={() => setIndiceActivo(indice)}
-                  className={`min-h-10 cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:focus-visible:ring-rb-cielo-claro ${
-                    seleccionada
-                      ? 'bg-rb-azul text-white dark:bg-rb-cielo dark:text-white'
-                      : 'text-tinta-suave hover:text-tinta dark:text-hielo-suave dark:hover:text-hielo'
-                  }`}
-                >
-                  {edicion.etiquetaCorta}
-                </button>
-              )
-            })}
-          </div>
+        <div className="motion-safe:animate-entrada mt-6">
+          <Boton href="#ediciones">Ver las dos ediciones</Boton>
         </div>
+      </div>
 
-        <div className="relative mt-10 flex w-full max-w-lg items-center justify-center sm:mt-12">
-          <div
-            aria-hidden="true"
-            className={`absolute size-64 rounded-full blur-3xl transition-colors duration-300 sm:size-80 ${
-              esOriginal
-                ? 'bg-rb-azul/20 dark:bg-rb-cielo-claro/20'
-                : 'bg-rb-cielo/25 dark:bg-rb-cielo-claro/25'
-            }`}
-          />
-          <img
-            key={edicionActiva.id}
-            src={edicionActiva.imagen}
-            alt={edicionActiva.alt}
-            className="motion-safe:animate-entrada-lata relative z-10 h-72 w-auto object-contain drop-shadow-2xl sm:h-96"
-          />
-        </div>
+      <div className="relative z-10 mx-auto mt-8 flex w-full max-w-4xl items-end justify-center px-4 sm:mt-10">
+        <img
+          src={lataOriginal}
+          alt="Lata fría de Red Bull Energy Drink original de 250 ml"
+          className="motion-safe:animate-subir-lata-izq -mr-6 -mb-6 h-56 w-auto -rotate-6 object-contain drop-shadow-[0_24px_36px_rgba(7,17,36,0.55)] sm:-mr-8 sm:-mb-8 sm:h-80 lg:h-96"
+        />
+        <img
+          src={lataSinAzucar}
+          alt="Lata fría de Red Bull Sugarfree de 355 ml"
+          className="motion-safe:animate-subir-lata-der -mb-6 h-64 w-auto rotate-6 object-contain drop-shadow-[0_24px_36px_rgba(7,17,36,0.55)] sm:-mb-8 sm:h-92 lg:h-[27rem]"
+        />
       </div>
     </section>
   )

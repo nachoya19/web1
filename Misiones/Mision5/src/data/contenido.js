@@ -4,7 +4,7 @@ import lataSinAzucar from '../assets/LataSinAzucar.png'
 export const ENLACES_NAV = [
   { href: '#ediciones', etiqueta: 'Ediciones' },
   { href: '#formula', etiqueta: 'Fórmula' },
-  { href: '#momentos', etiqueta: 'Momentos' },
+  { href: '#momentos', etiqueta: 'Verano' },
 ]
 
 export const EDICIONES = [
@@ -17,11 +17,17 @@ export const EDICIONES = [
     imagen: lataOriginal,
     alt: 'Lata fría de Red Bull Energy Drink original de 250 ml con gotas de condensación',
     acento: 'azul',
-    especificaciones: [
+    porLata: [
       { clave: 'Cafeína', valor: '80 mg' },
       { clave: 'Azúcares', valor: '27 g' },
-      { clave: 'Formato', valor: '250 ml' },
+      { clave: 'Taurina', valor: '1000 mg' },
       { clave: 'Valor energético', valor: '115 kcal' },
+    ],
+    por100ml: [
+      { clave: 'Cafeína', valor: '32 mg' },
+      { clave: 'Azúcares', valor: '11 g' },
+      { clave: 'Taurina', valor: '400 mg' },
+      { clave: 'Valor energético', valor: '46 kcal' },
     ],
   },
   {
@@ -33,11 +39,17 @@ export const EDICIONES = [
     imagen: lataSinAzucar,
     alt: 'Lata fría de Red Bull Sugarfree de 355 ml con gotas de condensación',
     acento: 'cielo',
-    especificaciones: [
+    porLata: [
       { clave: 'Cafeína', valor: '114 mg' },
       { clave: 'Azúcares', valor: '0 g' },
-      { clave: 'Formato', valor: '355 ml' },
+      { clave: 'Taurina', valor: '1420 mg' },
       { clave: 'Valor energético', valor: '11 kcal' },
+    ],
+    por100ml: [
+      { clave: 'Cafeína', valor: '32 mg' },
+      { clave: 'Azúcares', valor: '0 g' },
+      { clave: 'Taurina', valor: '400 mg' },
+      { clave: 'Valor energético', valor: '3 kcal' },
     ],
   },
 ]
@@ -75,24 +87,24 @@ export const INGREDIENTES = [
 
 export const MOMENTOS = [
   {
-    id: 'estudio',
-    titulo: 'Sesiones de estudio y proyecto',
+    id: 'manana',
+    franja: 'Mañana en la cala',
+    titulo: 'Despierta antes de que suba la marea',
     descripcion:
-      'Cuando necesitas sostener la atención durante entregas, exámenes o bloques largos de programación.',
-    icono: 'enfoque',
+      'Una lata recién salida de la nevera portátil para arrancar la jornada de playa, remo o camino costero con la mente despejada.',
   },
   {
-    id: 'deporte',
-    titulo: 'Entrenamiento y competición',
+    id: 'tarde',
+    franja: 'Tarde de tabla y viento',
+    titulo: 'Mantén el pulso bajo el sol alto',
     descripcion:
-      'Ideal antes de salir a rodar, entrenar fuerza o afrontar sesiones de alta intensidad física.',
-    icono: 'movimiento',
+      'Cuando el calor aprieta a media tarde, el formato frío de 355 ml sin azúcares sostiene el ritmo sin sensación pesada.',
   },
   {
-    id: 'viaje',
-    titulo: 'Carretera y jornadas activas',
+    id: 'atardecer',
+    franja: 'Atardecer en carretera',
+    titulo: 'Alarga la ruta sin perder reflejos',
     descripcion:
-      'Un formato ligero y frío para acompañar trayectos largos, viajes por carretera y turnos exigentes.',
-    icono: 'ruta',
+      'Pensada para volver de la costa o enlazar planes de verano manteniendo la atención firme hasta llegar a casa.',
   },
 ]

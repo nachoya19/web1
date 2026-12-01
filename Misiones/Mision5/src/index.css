@@ -20,6 +20,7 @@
 
   --color-noche: #071124;
   --color-noche-panel: #0f1f3d;
+  --color-noche-cielo: #082840;
   --color-noche-borde: #1f3560;
   --color-hielo: #f2f5fa;
   --color-hielo-suave: #b4c3dc;
@@ -33,9 +34,10 @@
   --radius-tarjeta: 1.25rem;
   --breakpoint-3xl: 120rem;
 
-  /* Bonus: animaciones de entrada registradas en @theme */
-  --animate-entrada: entrada 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-entrada-lata: entrada-lata 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Bonus: animaciones de entrada registradas como utilidades en @theme */
+  --animate-entrada: entrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-subir-lata-izq: subir-lata-izq 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  --animate-subir-lata-der: subir-lata-der 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 @keyframes entrada {
@@ -49,14 +51,25 @@
   }
 }
 
-@keyframes entrada-lata {
+@keyframes subir-lata-izq {
   from {
     opacity: 0;
-    transform: translateY(1.75rem) scale(0.96);
+    transform: translateY(110%) rotate(-12deg) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes subir-lata-der {
+  from {
+    opacity: 0;
+    transform: translateY(115%) rotate(12deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(6deg) scale(1);
   }
 }
 

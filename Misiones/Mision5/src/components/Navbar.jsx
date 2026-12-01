@@ -1,16 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import logoRedbull from '../assets/logoRedbull.png'
 import { ENLACES_NAV } from '../data/contenido'
 
 export default function Navbar({ modoOscuro, alAlternarTema }) {
   const [menuAbierto, setMenuAbierto] = useState(false)
+  const [desplazado, setDesplazado] = useState(false)
+
+  useEffect(() => {
+    function actualizarScroll() {
+      setDesplazado(window.scrollY > 24)
+    }
+
+    actualizarScroll()
+    window.addEventListener('scroll', actualizarScroll, { passive: true })
+    return () => window.removeEventListener('scroll', actualizarScroll)
+  }, [])
+
+  const barraSolida = desplazado || menuAbierto
 
   return (
-    <header className="sticky top-0 z-50 border-b border-borde-claro/80 bg-superficie/90 backdrop-blur-md transition-colors duration-200 dark:border-noche-borde/80 dark:bg-noche/90">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        barraSolida
+          ? 'border-b border-borde-claro/85 bg-superficie/92 backdrop-blur-md dark:border-noche-borde/85 dark:bg-noche/92'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          className="inline-flex items-center rounded-lg px-2 py-1 transition-colors duration-200 outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:bg-hielo/95 dark:focus-visible:ring-rb-oro"
+          className={`inline-flex items-center rounded-lg px-2 py-1 transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
+            barraSolida
+              ? 'focus-visible:ring-rb-rojo dark:bg-hielo/95 dark:focus-visible:ring-rb-oro'
+              : 'bg-white/95 shadow-xs focus-visible:ring-rb-oro'
+          }`}
         >
           <img
             src={logoRedbull}
@@ -19,12 +42,19 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
           />
         </a>
 
-        <nav aria-label="Navegación principal" className="hidden md:flex md:items-center md:gap-8">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden md:flex md:items-center md:gap-8"
+        >
           {ENLACES_NAV.map((enlace) => (
             <a
               key={enlace.href}
               href={enlace.href}
-              className="rounded-md px-2 py-1 text-base font-medium text-tinta-suave transition-colors duration-200 hover:text-rb-rojo outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:text-hielo-suave dark:hover:text-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro"
+              className={`rounded-md px-2 py-1 text-base font-semibold transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
+                barraSolida
+                  ? 'text-tinta-suave hover:text-rb-rojo focus-visible:ring-rb-rojo dark:text-hielo-suave dark:hover:text-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro'
+                  : 'text-white drop-shadow-xs hover:text-rb-oro focus-visible:ring-rb-oro'
+              }`}
             >
               {enlace.etiqueta}
             </a>
@@ -39,7 +69,11 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
             aria-label={
               modoOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
             }
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-borde-claro bg-superficie-alt text-tinta transition-colors duration-200 hover:border-rb-azul hover:text-rb-azul outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:border-noche-borde dark:bg-noche-panel dark:text-hielo dark:hover:border-rb-oro dark:hover:text-rb-oro dark:focus-visible:ring-rb-oro"
+            className={`inline-flex size-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
+              barraSolida
+                ? 'border-borde-claro bg-superficie-alt text-tinta hover:border-rb-azul hover:text-rb-azul focus-visible:ring-rb-rojo dark:border-noche-borde dark:bg-noche-panel dark:text-hielo dark:hover:border-rb-oro dark:hover:text-rb-oro dark:focus-visible:ring-rb-oro'
+                : 'border-white/40 bg-rb-azul/60 text-white backdrop-blur-sm hover:bg-rb-azul/85 focus-visible:ring-rb-oro'
+            }`}
           >
             {modoOscuro ? (
               <svg
@@ -84,9 +118,15 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
             aria-expanded={menuAbierto}
             aria-controls="menu-movil"
             aria-label={
-              menuAbierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+              menuAbierto
+                ? 'Cerrar menú de navegación'
+                : 'Abrir menú de navegación'
             }
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-borde-claro bg-superficie-alt text-tinta transition-colors duration-200 hover:border-rb-azul md:hidden outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:border-noche-borde dark:bg-noche-panel dark:text-hielo dark:hover:border-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro"
+            className={`inline-flex size-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 md:hidden outline-hidden focus-visible:ring-2 ${
+              barraSolida
+                ? 'border-borde-claro bg-superficie-alt text-tinta hover:border-rb-azul focus-visible:ring-rb-rojo dark:border-noche-borde dark:bg-noche-panel dark:text-hielo dark:hover:border-rb-cielo-claro dark:focus-visible:ring-rb-cielo-claro'
+                : 'border-white/40 bg-rb-azul/60 text-white backdrop-blur-sm hover:bg-rb-azul/85 focus-visible:ring-rb-oro'
+            }`}
           >
             {menuAbierto ? (
               <svg
