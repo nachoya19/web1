@@ -4,10 +4,11 @@ Landing page responsive de producto inspirada en Red Bull con enfoque veraniego,
 
 ## Requisitos cubiertos
 
-- **Configuración CSS-first de Tailwind CSS v4**: uso de `@import "tailwindcss";` y `@theme` en `src/index.css` junto al plugin `@tailwindcss/vite` en `vite.config.js`, sin `tailwind.config.js`.
+- **Configuración CSS-first de Tailwind CSS v4**: uso de `@import "tailwindcss";`, `@theme` y `@utility scrollbar-hidden` en `src/index.css` junto al plugin `@tailwindcss/vite` en `vite.config.js`, sin `tailwind.config.js`.
 - **Diseño mobile-first**: maquetación pensada desde 360px hacia tablet (768px) y escritorio (1280px y 1920px con `--breakpoint-3xl`).
-- **Flexbox y Grid**: uso de Flexbox en la barra de navegación fija adaptativa, filas nutricionales y controles segmentados; uso de CSS Grid en las secciones de ediciones cromáticas, fórmula (layout asimétrico de 12 columnas), franjas de verano y pie de página.
+- **Flexbox y Grid**: uso de Flexbox en la barra de navegación fija adaptativa, filas nutricionales, cinta tipográfica horizontal y carril de scroll horizontal; uso de CSS Grid en las secciones de ediciones, fórmula (layout asimétrico de 12 columnas) y pie de página.
 - **Modo oscuro**: activación manual mediante clase `.dark` en `<html>` con `@custom-variant dark (&:where(.dark, .dark *));`, persistencia en `localStorage` y contraste verificado para WCAG AA en ambos temas.
+- **Efectos de scroll horizontal**: separación lateral de ambas latas en la cabecera al hacer scroll vertical, cinta tipográfica horizontal sincronizada con el desplazamiento y carril interactivo con scroll-snap y barra de progreso en la sección de verano.
 - **Bonus de animación**: animaciones de entrada definidas con `@keyframes` (`entrada`, `subir-lata-izq` y `subir-lata-der`) y registradas como utilidades en `@theme` (`--animate-entrada`, `--animate-subir-lata-izq` y `--animate-subir-lata-der`), haciendo emerger ambas latas desde abajo hacia arriba sobre la fotografía de playa y respetando `prefers-reduced-motion` con `motion-safe:`.
 
 ## Sistema de diseño en `@theme`
@@ -15,7 +16,7 @@ Landing page responsive de producto inspirada en Red Bull con enfoque veraniego,
 Los tokens definidos en `src/index.css` generan utilidades nativas de Tailwind y variables CSS en `:root`:
 
 - **Colores de marca**: `--color-rb-rojo`, `--color-rb-rojo-oscuro`, `--color-rb-rojo-claro`, `--color-rb-azul`, `--color-rb-cielo`, `--color-rb-cielo-claro`, `--color-rb-oro`.
-- **Superficies y texto (claro / oscuro)**: `--color-superficie`, `--color-superficie-alt`, `--color-borde-claro`, `--color-tinta`, `--color-tinta-suave`, `--color-noche`, `--color-noche-panel`, `--color-noche-cielo`, `--color-noche-borde`, `--color-hielo`, `--color-hielo-suave`.
+- **Superficies y texto (claro / oscuro)**: `--color-superficie`, `--color-superficie-alt`, `--color-borde-claro`, `--color-tinta`, `--color-tinta-suave`, `--color-noche`, `--color-noche-panel`, `--color-noche-borde`, `--color-hielo`, `--color-hielo-suave`.
 - **Tipografías**: `--font-display` (`Barlow Condensed`) y `--font-sans` (`Plus Jakarta Sans`).
 - **Espaciado, radio y breakpoint**: `--spacing-seccion`, `--radius-tarjeta`, `--breakpoint-3xl`.
 - **Animaciones**: `--animate-entrada`, `--animate-subir-lata-izq`, `--animate-subir-lata-der`.
@@ -38,6 +39,7 @@ Mision5/
     │   └── playa-verano.png
     ├── components/
     │   ├── Boton.jsx
+    │   ├── CintaScroll.jsx
     │   ├── Ediciones.jsx
     │   ├── Footer.jsx
     │   ├── Formula.jsx

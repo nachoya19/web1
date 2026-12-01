@@ -5,21 +5,15 @@ export default function Formula() {
   return (
     <section
       id="formula"
-      className="border-y border-borde-claro/70 bg-superficie-alt py-seccion transition-colors duration-200 dark:border-noche-borde/70 dark:bg-noche-panel/40"
+      className="border-b border-borde-claro bg-superficie-alt py-seccion transition-colors duration-200 dark:border-noche-borde dark:bg-noche"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="flex flex-col items-center lg:col-span-5">
-          <div className="relative flex items-center justify-center">
-            <div
-              aria-hidden="true"
-              className="absolute size-56 rounded-full bg-rb-cielo/15 blur-2xl dark:bg-rb-cielo-claro/20 sm:size-68"
-            />
-            <img
-              src={fotoCaraLata}
-              alt="Vista superior de la anilla azul con el toro troquelado de Red Bull"
-              className="relative size-56 rounded-full object-contain drop-shadow-2xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:rotate-6 sm:size-68"
-            />
-          </div>
+          <img
+            src={fotoCaraLata}
+            alt="Vista superior de la anilla azul con el toro troquelado de Red Bull"
+            className="size-60 rounded-full object-contain drop-shadow-2xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:rotate-6 sm:size-72 lg:size-80"
+          />
           <p className="mt-4 text-center text-sm text-tinta-suave dark:text-hielo-suave">
             Anilla troquelada sobre tapa metálica refrigerada
           </p>

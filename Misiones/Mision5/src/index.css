@@ -20,7 +20,6 @@
 
   --color-noche: #071124;
   --color-noche-panel: #0f1f3d;
-  --color-noche-cielo: #082840;
   --color-noche-borde: #1f3560;
   --color-hielo: #f2f5fa;
   --color-hielo-suave: #b4c3dc;
@@ -38,6 +37,13 @@
   --animate-entrada: entrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-subir-lata-izq: subir-lata-izq 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   --animate-subir-lata-der: subir-lata-der 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes entrada {

@@ -7,6 +7,14 @@ export const ENLACES_NAV = [
   { href: '#momentos', etiqueta: 'Verano' },
 ]
 
+export const FRASES_CINTA = [
+  'Original 250 ml',
+  'Sugarfree 355 ml',
+  'Agua alpina',
+  'Fría al primer sorbo',
+  'Vitaliza cuerpo y mente',
+]
+
 export const EDICIONES = [
   {
     id: 'original',
@@ -87,24 +95,38 @@ export const INGREDIENTES = [
 
 export const MOMENTOS = [
   {
-    id: 'manana',
-    franja: 'Mañana en la cala',
-    titulo: 'Despierta antes de que suba la marea',
+    id: 'cala',
+    franja: '08:30 · Cala vacía',
+    titulo: 'Arranca antes de que suba la marea',
     descripcion:
-      'Una lata recién salida de la nevera portátil para arrancar la jornada de playa, remo o camino costero con la mente despejada.',
+      'Una lata recién salida de la nevera portátil para empezar el día en la costa con la mente despejada.',
   },
   {
-    id: 'tarde',
-    franja: 'Tarde de tabla y viento',
+    id: 'tabla',
+    franja: '12:30 · Tabla y viento',
     titulo: 'Mantén el pulso bajo el sol alto',
     descripcion:
-      'Cuando el calor aprieta a media tarde, el formato frío de 355 ml sin azúcares sostiene el ritmo sin sensación pesada.',
+      'Cuando el calor aprieta a mediodía, la versión de 355 ml sin azúcares acompaña la sesión sin pesadez.',
   },
   {
-    id: 'atardecer',
-    franja: 'Atardecer en carretera',
-    titulo: 'Alarga la ruta sin perder reflejos',
+    id: 'sombra',
+    franja: '16:00 · Sombra y proyecto',
+    titulo: 'Vuelve al foco sin pesadez',
     descripcion:
-      'Pensada para volver de la costa o enlazar planes de verano manteniendo la atención firme hasta llegar a casa.',
+      'Ideal para retomar lectura, diseño o código tras la pausa de la tarde manteniendo la claridad.',
+  },
+  {
+    id: 'paseo',
+    franja: '19:30 · Paseo marítimo',
+    titulo: 'Estira la tarde hasta el último rayo',
+    descripcion:
+      'Acompaña caminatas largas o entrenamientos al caer el sol con una bebida ligera y bien fría.',
+  },
+  {
+    id: 'carretera',
+    franja: '22:00 · Carretera abierta',
+    titulo: 'Alarga la ruta con reflejos firmes',
+    descripcion:
+      'Pensada para volver de la costa o enlazar planes nocturnos manteniendo la atención hasta llegar.',
   },
 ]

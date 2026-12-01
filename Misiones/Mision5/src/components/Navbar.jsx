@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import logoRedbull from '../assets/logoRedbull.png'
 import { ENLACES_NAV } from '../data/contenido'
 
 export default function Navbar({ modoOscuro, alAlternarTema }) {
@@ -29,17 +28,13 @@ export default function Navbar({ modoOscuro, alAlternarTema }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          className={`inline-flex items-center rounded-lg px-2 py-1 transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
+          className={`inline-flex items-center rounded-md px-1 py-0.5 font-display text-2xl font-extrabold uppercase tracking-tight transition-colors duration-200 outline-hidden focus-visible:ring-2 ${
             barraSolida
-              ? 'focus-visible:ring-rb-rojo dark:bg-hielo/95 dark:focus-visible:ring-rb-oro'
-              : 'bg-white/95 shadow-xs focus-visible:ring-rb-oro'
+              ? 'text-tinta hover:text-rb-rojo focus-visible:ring-rb-rojo dark:text-hielo dark:hover:text-rb-oro dark:focus-visible:ring-rb-oro'
+              : 'text-white drop-shadow-xs hover:text-rb-oro focus-visible:ring-rb-oro'
           }`}
         >
-          <img
-            src={logoRedbull}
-            alt="Red Bull"
-            className="h-9 w-auto md:h-10"
-          />
+          Red Bull
         </a>
 
         <nav

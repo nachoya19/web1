@@ -9,12 +9,12 @@ export default function Footer() {
           <div className="space-y-3">
             <a
               href="#inicio"
-              className="inline-flex items-center rounded-lg px-2 py-1 outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:bg-hielo/95 dark:focus-visible:ring-rb-oro"
+              className="inline-flex items-center rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-rb-rojo dark:focus-visible:ring-rb-oro"
             >
               <img
                 src={logoRedbull}
                 alt="Red Bull"
-                className="h-9 w-auto"
+                className="h-10 w-auto dark:brightness-110"
               />
             </a>
             <p className="text-sm text-tinta-suave dark:text-hielo-suave">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CintaScroll from './components/CintaScroll'
 import Ediciones from './components/Ediciones'
 import Footer from './components/Footer'
 import Formula from './components/Formula'
@@ -28,6 +29,7 @@ export default function App() {
       />
       <main>
         <Hero />
+        <CintaScroll />
         <Ediciones />
         <Formula />
         <Momentos />
