@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import TeamActionForm from "@/components/TeamActionForm";
 import { formatPokemonNumber, getPokemonBySlug } from "@/lib/pokeapi";
+import { getTeam, getTeamMember, MAX_TEAM_SIZE } from "@/lib/team-store";
+
+export const dynamic = "force-dynamic";
 
 type DetailProps = {
   params: Promise<{ slug: string }>;
@@ -33,6 +37,9 @@ export default async function PokemonDetailPage({ params }: DetailProps) {
   if (!pokemon) {
     notFound();
   }
+
+  const team = getTeam();
+  const member = getTeamMember(pokemon.slug);
 
   return (
     <div className="space-y-8">
@@ -127,6 +134,20 @@ export default async function PokemonDetailPage({ params }: DetailProps) {
               })}
             </ul>
           </section>
+
+          <TeamActionForm
+            pokemon={{
+              slug: pokemon.slug,
+              id: pokemon.id,
+              name: pokemon.name,
+              sprite: pokemon.sprite,
+              types: pokemon.types,
+            }}
+            initialInTeam={Boolean(member)}
+            initialNickname={member?.nickname ?? ""}
+            initialTeamCount={team.length}
+            maxTeamSize={MAX_TEAM_SIZE}
+          />
         </div>
       </article>
     </div>
