@@ -90,15 +90,17 @@ npm run build
 
 ## Despliegue
 
-- URL de producción (Vercel): pendiente de despliegue.
+- URL de producción (Vercel): [https://web1p6.vercel.app/](https://web1p6.vercel.app/)
 
 ## Uso de IA
 
 Para el desarrollo de esta práctica se utilizó un agente de IA como apoyo de implementación bajo supervisión directa:
 
-- **Instrucciones dadas**: crear una aplicación sencilla y fácil de estudiar con Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS v4 conectada a PokéAPI, separada en 5 commits y sin añadir dependencias innecesarias.
-- **Supervisión y decisiones corregidas**:
-  1. Se verificó que `next.config.ts` no activara `cacheComponents` para mantener el modelo estándar de caché de Next.js 16 (`next: { revalidate }`) explicado en la asignatura.
-  2. Se aisló `loading.tsx` dentro del grupo de rutas `(listado)` para evitar que `/pokemon/[slug]` devolviera HTTP 200 al invocar `notFound()` en slugs inexistentes.
-  3. Se usó `globalThis.__pokeTeam` en `src/lib/team-store.ts` en lugar de un array de módulo para evitar copias separadas entre páginas y Route Handlers.
-  4. Se validó manualmente con `npm run lint`, `tsc --noEmit`, `npm run build`, pruebas `curl` sobre el API y revisión visual en navegador en escritorio y móvil.
+- **Instrucciones dadas**: crear una aplicación limpia y fácil de defender con Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS v4 conectada a PokéAPI, con frontera clara entre Server y Client Components, un Route Handler propio (`/api/equipo`) y sin dependencias innecesarias.
+- **Errores detectados y verificación**: se detectó inicialmente que `loading.tsx` al nivel de `src/app/pokemon/` afectaba también a `/pokemon/[slug]` (haciendo devolver HTTP 200 por streaming cuando debía saltar un 404) y que un array de módulo normal no garantizaba compartir estado en desarrollo entre páginas de servidor y Route Handlers. Se comprobó todo con `npm run lint`, `npx tsc --noEmit`, `npm run build`, peticiones `curl` a `/api/equipo` y revisión manual en navegador y Vercel.
+
+## Autopsia
+
+- **Aislamiento de `loading.tsx` en el route group `(listado)`**: la IA colocó inicialmente `loading.tsx` en `src/app/pokemon/`, lo que envolvía también a `/pokemon/[slug]` y hacía que el streaming devolviera HTTP 200 incluso al ejecutar `notFound()`. Se descartó dejarlo ahí y se movió a `src/app/pokemon/(listado)/loading.tsx` para garantizar un HTTP 404 real en slugs inexistentes.
+- **Almacén compartido en `globalThis.__pokeTeam`**: se descartó un array normal a nivel de módulo en `src/lib/team-store.ts` porque en desarrollo y entre Server Components y Route Handlers podían coexistir copias separadas; usar `globalThis.__pokeTeam` mantiene una única fuente de estado en memoria.
+- **Caché estándar con `revalidate: 3600` y `force-dynamic` puntual**: se descartó activar `cacheComponents` en `next.config.ts` para ceñirse al modelo de caché de la Unidad 6, combinando `next: { revalidate: 3600 }` en las llamadas a PokéAPI con `export const dynamic = "force-dynamic"` solo en las vistas que leen el estado cambiante del equipo (`/pokemon/[slug]` y `/pokemon/equipo`).
